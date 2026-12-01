@@ -1,0 +1,6 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "power_biased_colored_cutoff",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

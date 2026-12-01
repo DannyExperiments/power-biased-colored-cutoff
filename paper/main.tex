@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<5><6><7><8><9><10><10.95><12><14.4><17.28><20.74><24.88> cmbx10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<5><6><7><8> cmmi8 <9> cmmi9 <10><10.95><12><14.4><17.28><20.74><24.88> cmmi10}{}
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<5><6><7><8> cmsy8 <9> cmsy9 <10><10.95><12><14.4><17.28><20.74><24.88> cmsy10}{}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\title{Cutoff for the power-biased colored one-sided transposition shuffle}
+\date{1 December 2026}
+\begin{document}
+\begin{abstract}For every fixed real power bias and fixed cyclic color modulus, the colored one-sided transposition shuffle has total-variation cutoff at the time of its permutation projection. A connected transposition schedule with a loop gives exactly uniform colors conditional on that schedule. Cut estimates show that this occurs by the upper cutoff scale.\end{abstract}
+\maketitle
+\section{Question and answer}
+Fix \(\alpha\in\mathbb R\) and an integer color modulus \(r\ge1\). Write \(N_\alpha=\sum_{j=1}^n j^\alpha\) and
+\[
+ T_n=
+ \begin{cases}
+ N_\alpha/n^\alpha,&\alpha\le1,\\
+ N_\alpha/\sum_{j=1}^n j^{\alpha-1},&\alpha\ge1.
+ \end{cases}
+\]
+At each step choose \(1\le i\le j\le n\) with probability \(j^{\alpha-1}/N_\alpha\), independently of a uniform \(k\in\mathbb Z/r\). For \(i<j\), transpose \(i,j\) and add the same color increment \(k\) at both positions. For \(i=j\), add \(k\) at that position once and use the identity permutation. This is the biased one-sided transposition shuffle of Matheau-Raven \cite[Conjecture 4.5.8, p.~138]{source}, and Deng and Tan \cite[Conjecture 1.5]{deng}.
+
+\begin{theorem}
+The shuffle has total-variation cutoff at \(T_n\log n\) for every fixed real \(\alpha\) and fixed color modulus \(r\ge1\).
+\end{theorem}
+
+\section{Lifting the permutation walk}
+Use the wreath-product multiplication \((v,\sigma)(v',\sigma')=(v+\sigma v',\sigma\sigma')\). Condition on all selected pairs through time \(t\), and let \(\sigma_{u-1}\) be the product of the first \(u-1\) selected transpositions. The \(u\)-th contribution to the color vector is \(k\) times
+\[
+ e_{\sigma_{u-1}(i)}+e_{\sigma_{u-1}(j)}
+\]
+when the positions are distinct, or \(k e_{\sigma_{u-1}(j)}\) for a loop. The entire conditional color vector is the image of independent uniform elements under a homomorphism from \((\mathbb Z/r)^t\). It is therefore uniform on the homomorphism's image.
+
+Put each selected edge in a raw graph on the positions, marking a loop for a coincident pair. Put the time-relabelled edge or loop in a second graph. After every step the two graphs have the same connected components when loops are ignored. In fact, each transposition before the next step acts within a current raw component, so their product sends each endpoint into its own raw component. The next edge joins the same two components before and after relabeling, or stays inside a single component. This gives the induction from the empty graph.
+
+When the raw graph is connected and has at least one loop, the relabelled graph has those properties as well. The loop puts a unit vector in the image. An edge from an available unit vector to another vertex makes the next unit vector available by subtraction from their two-endpoint sum. Hence all units lie in the image, over every \(\mathbb Z/r\), and the conditional color vector is uniform. The schedule fixes the permutation, so if \(d_r(t)\) denotes total variation from uniform we have
+\[
+ d_1(t)\le d_r(t)\le
+ d_1(t)+\Pr(\text{raw graph disconnected or without a loop at time }t).
+\]
+The lower bound is projection. For the upper bound, replace the conditional color distribution by uniform and use convexity of total variation to average over schedules. The replacement has the permutation marginal of the actual projected walk and independent uniform colors.
+
+\section{The schedule graph at cutoff}
+Fix \(\varepsilon>0\) and let \(t=\lceil(1+\varepsilon)T_n\log n\rceil\). For a cut \(S\subset[n]\) of size \(1\le s\le n/2\), let \(q(S)\) be the one-step probability of a crossing edge. The probability that this cut remains unhit is at most \(\exp(-tq(S))\).
+
+If \(\alpha\le1\), each pair has probability at least \(1/(nT_n)\), so \(T_nq(S)\ge s(1-s/n)\). If \(\alpha>1\), the one-step probability \(q_i\) of touching \(i\), including loops, is
+\[
+ q_i=\big(i^\alpha+\sum_{j=i+1}^n j^{\alpha-1}\big)/N_\alpha.
+\]
+Its minimum is \(q_1=1/T_n\), since
+\(N_\alpha(q_i-q_{i+1})=i(i^{\alpha-1}-(i+1)^{\alpha-1})\le0\).
+Every individual pair has probability at most \(C_\alpha/(nT_n)\) for a fixed constant, as \(\sum_j j^{\alpha-1}\) dominates a constant times \(n^\alpha\) by its last half. Subtract the twice-counted internal edges and the once-counted loops from \(\sum_{i\in S}q_i\) to get \(T_nq(S)\ge s-C_\alpha s^2/n\).
+
+Thus in both cases \(T_nq(S)\ge s(1-Cs/n)\). Choose a fixed \(\eta\in(0,1/2)\) with \((1+\varepsilon)(1-C\eta)\ge1+\varepsilon/2\). Using at most \(n^s\) subsets of size \(s\), the probability of an unhit cut of size at most \(\eta n\) is at most \(\sum_{s\ge1}n^{-\varepsilon s/2}=o(1)\).
+
+For \(\eta n\le s\le n/2\) and \(\alpha\le1\), the uniform lower bound already gives \(T_nq(S)\ge s/2\). For \(\alpha>1\), at least \(n/4-1\) outside vertices have index at least \(n/4\). Each pair from \(S\) to such a vertex contributes at least \(4^{1-\alpha}/(nT_n)\), by \(\sum_{j=1}^n j^{\alpha-1}\le n^\alpha\). Thus \(T_nq(S)\ge c_\alpha s\) for large \(n\). The union bound over at most \(2^n\) cuts gives failure probability at most \(2^n \exp(-(1+\varepsilon)c_\alpha\eta n\log n)=o(1)\). Disconnection gives an unhit cut of size at most \(n/2\), so connectivity holds with high probability.
+
+The per-step loop probability is \(\sum_j j^{\alpha-1}/N_\alpha\). It equals \(1/T_n\) for \(\alpha\ge1\), and is at least \(1/T_n\) for \(\alpha\le1\) since \(j^{\alpha-1}\ge n^{\alpha-1}\) there. The probability of no loop is at most \(\exp(-t/T_n)=o(1)\).
+
+\section{Completion}
+Bate, Connor and Matheau-Raven \cite[Section 4]{bcm} prove cutoff at \(T_n\log n\) for precisely the projected uncolored walk. Thus projection gives the lower bound at \(\lfloor(1-\varepsilon)T_n\log n\rfloor\) for \(0<\varepsilon<1\). The lift and the two graph estimates give the upper bound at \(\lceil(1+\varepsilon)T_n\log n\rceil\). The estimates for the color lift do not depend on the modulus.
+
+\paragraph{Prior work.} The result of \cite{bcm} supplies the whole uncolored case. Theorem 1.1 of \cite{deng} proves the unbiased colored case for every fixed modulus, extending the outline in \cite[Theorem 4.5.9]{source}. The new input here is the conditional-color lift at the power-biased time scale. The claim concerns total variation.
+
+\section*{Verification and disclosure}
+The mathematical argument and prior work were reviewed internally with AI assistance.
+The accompanying Lean source verifies propagation of available unit vectors from a marked loop along every path of an arbitrary graph.
+The finite replay is diagnostic. This manuscript has not undergone peer review.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

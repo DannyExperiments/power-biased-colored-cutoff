@@ -1,0 +1,1 @@
+1,555 schedules, 5,910 component checks, 666 good schedules over four moduli
